@@ -126,6 +126,76 @@ t('no inline styles with js:', $$('#grid [onclick]').length === 0);
 console.log('\nerrors: ' + (errors.length ? '\n' + errors.join('\n') : 'none ✅'));
 console.log('tracked events:', logs.length ? logs.slice(0, 4).join(' | ') + ' …' : '(none)');
 
+console.log('\n— detail view —');
+{
+  click($$('#grid [data-det]')[0]);
+  await new Promise(r => setTimeout(r, 120));
+  const open = $('#modal').classList.contains('on');
+  t('card title opens detail', open);
+  t('detail shows facts grid', $$('#modalBody .fact').length === 6, $$('#modalBody .fact').length);
+  t('detail lists related courses', $$('#modalBody [data-rel]').length === 6, $$('#modalBody [data-rel]').length);
+  t('detail has publisher action', !!$('#modalBody [data-open]') || !!$('#modalBody [data-cart]'));
+  t('deep link written to hash', /#c=[\w-]+/.test(w.location.hash), w.location.hash);
+  const firstRel = $('#modalBody [data-rel]').dataset.rel;
+  click($('#modalBody [data-rel]'));
+  await new Promise(r => setTimeout(r, 120));
+  t('related chip swaps detail', $('#modalBody').innerHTML.includes('facts') && w.location.hash.includes(firstRel), w.location.hash);
+  click($('#detBroken'));
+  await new Promise(r => setTimeout(r, 60));
+  t('dead-link report queued', Object.keys(JSON.parse(w.localStorage.getItem('sb:broken') || '{}')).length === 1);
+  click($$('[data-close-modal]')[0]);
+  t('detail closes', !$('#modal').classList.contains('on'));
+}
+
+console.log('\n— recent row —');
+{
+  $('#recent').hidden ? null : null;
+  t('recent row populated after 2+ views', !$('#recent').hidden && $$('#recentRow .rc').length >= 2, $$('#recentRow .rc').length);
+  click($$('#recentRow .rc')[0]);
+  await new Promise(r => setTimeout(r, 100));
+  t('recent chip opens detail', $('#modal').classList.contains('on'));
+  click($$('[data-close-modal]')[0]);
+}
+
+console.log('\n— theme / a11y / keyboard —');
+{
+  const before = w.document.documentElement.dataset.theme;
+  click($('#themeBtn'));
+  const after = w.document.documentElement.dataset.theme;
+  t('theme toggles', before !== after, before + '->' + after);
+  t('theme persisted', JSON.parse(w.localStorage.getItem('sb:theme')) === after);
+  click($('#themeBtn'));
+  t('skip link first in DOM', w.document.body.firstElementChild.classList.contains('skip'));
+  $$('#grid .card')[0].querySelector('h3 button').focus();
+  w.document.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'o', bubbles: true }));
+  await new Promise(r => setTimeout(r, 80));
+  $('#grid .card').dispatchEvent(new w.KeyboardEvent('keydown', { key: 'o', bubbles: true }));
+  w.document.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+  await new Promise(r => setTimeout(r, 60));
+  t('Escape closes detail before cart', !$('#modal').classList.contains('on') && $('#cart').classList.contains('on') === false);
+  $('#grid').dispatchEvent(new w.KeyboardEvent('keydown', { key: 'j', bubbles: true }));
+  w.document.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'j', bubbles: true }));
+  t('j-key moves grid focus to a control', /data-det|data-cart|data-open/.test(w.document.activeElement.outerHTML || ''), w.document.activeElement.tagName);
+}
+
+console.log('\n— admin extras —');
+{
+  await storeAdminOpen();
+  await new Promise(r => setTimeout(r, 120));
+  t('leaderboard renders', /Most-opened entries/.test($('#admBody').textContent));
+  t('broken-link queue renders', /Broken-link queue/.test($('#admBody').textContent));
+  t('queue lists the reported listing', $$('#admBody [data-unbroken]').length === 1, $$('#admBody [data-unbroken]').length);
+  t('per-course counter recorded', /\bdetail:open\b|\w/.test(JSON.stringify(JSON.parse(w.localStorage.getItem('sb:stats')).clicks)) && Object.keys(JSON.parse(w.localStorage.getItem('sb:stats')).clicks).some(k => k.startsWith('course:')));
+  click($$('[data-unbroken]')[0]);
+  await new Promise(r => setTimeout(r, 120));
+  t('resolve clears report', Object.keys(JSON.parse(w.localStorage.getItem('sb:broken') || '{}')).length === 0);
+  t('csv export button present', !!$('#admExport'));
+  w.document.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+  await new Promise(r => setTimeout(r, 80));
+  t('Escape exits admin', !$('#admin').classList.contains('on'));
+}
+async function storeAdminOpen() { $('#admin').classList.add('on'); $('#admRefresh').dispatchEvent(new w.MouseEvent('click', { bubbles: true })); }
+
 console.log('\n— catalogue validation —');
 {
   const S = w.SITE;

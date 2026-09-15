@@ -9,12 +9,16 @@ Vanilla JS + CSS. **No build step, no framework, no dependencies.** Whole site i
 index.html                 one page: header, hero, chips, grid, FAQ, footer
 assets/css/styles.css      design system (custom props, cards, drawers, admin)
 assets/js/site-data.js     ← EDIT THIS: brand, contacts, categories, courses, FAQ
-assets/js/app.js           behaviour: search, filters, cart, favourites, admin, PWA
+assets/js/app.js           behaviour: search, filters, cart, detail sheets, admin, PWA
 manifest.webmanifest       PWA manifest
 sw.js                      service worker (network-first page, cache-first assets)
 icons/                     SVG + generated PNGs (192 / 512 / maskable)
+og/card.png                1200×630 social share card
 vercel.json                cache headers for hosting
-tools/smoke.mjs            38-assertion DOM smoke test (jsdom)
+c/*.html                   52 generated listing pages (commit these, or build in CI)
+sitemap.xml · robots.txt · catalogue.json    generated
+tools/build.mjs            regenerates all of the above from site-data.js
+tools/smoke.mjs            70-assertion DOM smoke test (jsdom)
 ```
 
 ---
@@ -26,6 +30,13 @@ Any static server works:
 ```bash
 python3 -m http.server 4173 --bind 0.0.0.0
 # → http://localhost:4173
+```
+
+After editing `site-data.js`, regenerate the listing pages, sitemap and feed:
+
+```bash
+node tools/build.mjs          # → c/*.html, sitemap.xml, robots.txt, catalogue.json
+SITE_URL=https://your.domain node tools/build.mjs    # for real canonical URLs
 ```
 
 Opening `index.html` directly from disk also works, except the service worker / install prompt, which need http.
@@ -125,6 +136,22 @@ Manifest + service worker are wired up, so Chrome/Edge show an install button an
 "How?" sheet with the right instructions. Offline, the cached catalogue and your last render still load.
 Bump `CACHE` in `sw.js` (`sb-v1` → `sb-v2`) whenever you change CSS/JS.
 
+## What the app does beyond the grid
+
+- **Detail sheet on every listing** (`#c=<id>`, shareable, back-button friendly): facts row, what the entry
+  covers, related courses scored on category + shared tags, Save, and a **Dead link?** report that feeds the
+  admin queue.
+- **Continue where you left off** — last 8 views, localStorage, appears once you have looked at two things.
+- **Light/dark theme**, remembered, following `prefers-color-scheme` on first visit; also swaps `theme-color`
+  so the mobile chrome matches.
+- **Keyboard**: `/` search · `j`/`k` move through cards · `o` or `Enter` opens · `Esc` closes the top-most layer.
+  Focus is trapped inside open overlays, and there is a skip link as the first focusable element.
+- **Offline**: the cached catalogue keeps working, with a small "Offline" flag; a reload prompt appears when a
+  new service-worker version is installed.
+- **Print stylesheet** — the catalogue prints as a clean list with URLs spelled out after each link.
+- **Admin extras**: per-course open leaderboard, broken-link queue with *Check*/*Resolved*, CSV catalogue
+  export, and JSON export of all local data.
+
 ## Tests
 
 ```bash
@@ -132,14 +159,17 @@ npm i --no-save jsdom && node tools/smoke.mjs
 ```
 
 Renders `index.html` in jsdom, runs the real scripts, and asserts boot, search, empty-state capture, category
-chips, sort, list/grid toggle, favourites, cart → checkout, FAQ accordion, and the whole admin panel
-(38 checks, all passing at the time of writing). Also validates the catalogue: unique ids, valid categories,
-every free course carrying a URL.
+chips, sort, list/grid toggle, favourites, cart → checkout, detail sheets (including the deep link, related
+navigation and dead-link reporting), the recent row, theme persistence, keyboard nav, focus/aria state and the
+whole admin panel — 70 checks, all passing, zero runtime errors.
+
+It also validates the catalogue: unique ids, valid categories, every free course carrying a URL, ratings in
+range, and no leftover reference-site branding.
 
 ## Worth doing next
 
-- Move the catalogue to `courses.json` (or Sanity/Google Sheets) so non-devs can edit it, and `fetch()` it.
+- Serve `catalogue.json` from a CMS (Sanity/Sheets/Airtable) so non-devs can edit listings without a deploy.
 - Add a per-course detail page with syllabus + instructor bio — biggest SEO win, since the current page is one route.
-- `sitemap.xml` + `robots.txt` + per-listing `OG` images if you care about search traffic.
+- Per-listing OG images in `tools/build.mjs` (one card per course instead of the shared one).
 - Real payments: Razorpay/Stripe Checkout orders, then a member area for delivery instead of a Telegram paste.
 - A `/license` page — refund + licence terms are the two things payment gateways ask you to prove.

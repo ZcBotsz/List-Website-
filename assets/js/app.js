@@ -15,6 +15,7 @@ const money = (n) => n > 0 ? S.currency + n.toLocaleString('en-IN') : 'FREE';
 const clamp = (n, a, b) => Math.min(b, Math.max(a, n));
 const uniq = (a) => [...new Set(a)];
 const dayKey = (d = new Date()) => d.toISOString().slice(0, 10);
+const prefersLight = () => { try { return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches); } catch { return false; } };
 
 /* ------------------------------------------------------------- 1. storage */
 const store = {
@@ -170,7 +171,7 @@ function card(c) {
       '<button class="fav" data-fav="' + c.id + '" aria-pressed="' + fav + '" aria-label="Save ' + esc(c.title) + '">' + (fav ? '★' : '☆') + '</button>' +
     '</div>' +
     '<div class="body">' +
-      '<h3>' + esc(c.title) + '</h3>' +
+      '<h3><button class="linklike" data-det="' + c.id + '">' + esc(c.title) + '</button></h3>' +
       '<div class="by">' + esc(c.author) + '</div>' +
       '<div class="meta"><span class="star">★ ' + c.rating.toFixed(1) + '</span><span class="num">(' + (c.reviews || 0).toLocaleString('en-IN') + ')</span>' +
         '<span class="cat">' + catIcon(c.cat) + ' ' + esc(catName(c.cat)) + '</span><span>' + (c.hours || 0) + ' h</span></div>' +
@@ -207,7 +208,12 @@ $('#grid').addEventListener('click', (e) => {
   const c = e.target.closest('[data-cart]');
   if (c) { cart.has(c.dataset.cart) ? openCart() : addCart(c.dataset.cart); return; }
   const o = e.target.closest('[data-open]');
-  if (o) { track('open:course', o.dataset.open); }
+  if (o) { track('open:course', o.dataset.open); return; }
+  const d = e.target.closest('[data-det]');
+  if (d) { e.preventDefault(); openDetail(d.dataset.det); }
+});
+$('#grid').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && e.target.matches('[data-det]')) { e.preventDefault(); openDetail(e.target.dataset.det); }
 });
 
 
@@ -355,6 +361,167 @@ function closeModal() {
 }
 $$('[data-close-modal]').forEach((b) => b.addEventListener('click', closeModal));
 
+/* --------------------------------------------------- 10b. detail + extras */
+const byId = (id) => S.courses.find((c) => c.id === id);
+const posterBg = (id) => { const h = hue(id); return 'linear-gradient(140deg,hsl(' + h + ' 55% 26%),hsl(' + ((h + 48) % 360) + ' 60% 12%))'; };
+
+const facts = (c) => [
+  ['Format', c.price ? 'Cohort / download' : 'Self-paced, online'],
+  ['Level', c.level || 'Any'],
+  ['Length', (c.hours || 0) + ' h'],
+  ['Rating', c.rating.toFixed(1) + ' / 5'],
+  ['Price', money(c.price)],
+  ['Publisher', c.url ? (new URL(c.url).hostname.replace(/^www\./, '')) : S.brand],
+];
+
+function relatedTo(c) {
+  return S.courses
+    .filter((x) => x.id !== c.id)
+    .map((x) => {
+      const shared = (x.tags || []).filter((t) => (c.tags || []).includes(t)).length;
+      return { x, score: (x.cat === c.cat ? 3 : 0) + shared * 2 + (Math.min(x.rating, 5) - 4) };
+    })
+    .sort((a, b) => b.score - a.score || b.x.rating - a.x.rating)
+    .slice(0, 6)
+    .map((r) => r.x);
+}
+
+function openDetail(id) {
+  const c = byId(id); if (!c) return;
+  pushRecent(c.id);
+  const paid = c.price > 0;
+  const body =
+    '<div class="det-hero">' +
+      '<div class="det-tile" style="background:' + posterBg(c.id) + '" aria-hidden="true">' + esc(ini(c.title)) + '</div>' +
+      '<div><h4>' + esc(c.title) + '</h4><div class="by">' + esc(c.author) + ' · ' + catIcon(c.cat) + ' ' + esc(catName(c.cat)) + '</div></div>' +
+    '</div>' +
+    (c.note ? '<div class="warn">⚠️ ' + esc(c.note) + '</div>' : '') +
+    '<div class="facts">' + facts(c).map(([k, v]) => '<div class="fact"><span>' + k + '</span><b>' + esc(String(v)) + '</b></div>').join('') + '</div>' +
+    '<div class="det-sec"><h5>What this entry covers</h5><p>' +
+      esc(c.blurb || ((c.tags || []).length
+        ? 'Indexed from ' + c.author + '. The catalogue entry lists ' + c.hours + ' hours at ' + (c.level || 'any') + ' level, covering ' + c.tags.join(', ') + '.'
+        : 'Indexed from ' + c.author + '. See the publisher page for the full outline.')) +
+    '</p></div>' +
+    '<div class="det-sec"><h5>Syllabus &amp; enrolment</h5><p>We do not mirror lesson files. Everything below lives on the publisher\u2019s own page, which is also the only place that can tell you what is current, what costs money, and whether a certificate is offered.</p>' +
+      '<div class="tags" style="margin-top:9px">' + (c.tags || []).map((t) => '<span class="tag">' + esc(t) + '</span>').join('') + '</div></div>' +
+    '<div class="det-sec"><h5>Also in the library</h5><div class="rel">' +
+      relatedTo(c).map((r) => '<button data-rel="' + r.id + '">' + esc(r.title.length > 34 ? r.title.slice(0, 33) + '…' : r.title) + '</button>').join('') +
+    '</div></div>' +
+    '<div class="det-acts">' +
+      (paid
+        ? '<button class="btn btn-gold" data-cart="' + c.id + '">' + (cart.has(c.id) ? '✓ In cart — view' : 'Add to cart · ' + money(c.price)) + '</button>'
+        : '<a class="btn btn-gold" href="' + esc(c.url) + '" target="_blank" rel="noopener" data-open="' + c.id + '">Open at ' + esc(c.url ? new URL(c.url).hostname.replace(/^www\./, '') : 'publisher') + ' ↗</a>') +
+      '<button class="btn" data-fav="' + c.id + '">' + (favs.has(c.id) ? '★ Saved' : '☆ Save') + '</button>' +
+      '<button class="btn" id="detShare">Copy link</button>' +
+      (paid ? '' : '<button class="quiet" id="detBroken">Dead link?</button>') +
+    '</div>';
+  history.replaceState(null, '', '#c=' + c.id);
+  track('detail:open', c.id);
+  ev.bump('course:' + c.id);
+  openModal(esc(c.title), body);
+}
+// delegated once for every detail sheet (avoids stacking a listener per open)
+$('#modalBody').addEventListener('click', (e) => {
+  const c = byId((location.hash.match(/#c=([\w-]+)/) || [])[1]); if (!c) return;
+  const rel = e.target.closest('[data-rel]');
+  if (rel) { openDetail(rel.dataset.rel); return; }
+  const fav = e.target.closest('[data-fav]');
+  if (fav) { toggleFav(fav.dataset.fav); openDetail(c.id); return; }
+  const add = e.target.closest('[data-cart]');
+  if (add) { addCart(add.dataset.cart); openDetail(c.id); return; }
+  if (e.target.closest('#detShare')) {
+    const link = location.origin + location.pathname + '#c=' + c.id;
+    const p = navigator.clipboard && navigator.clipboard.writeText(link);
+    if (p && p.then) p.then(() => toast('🔗', 'Link copied.'), () => toast('🔗', 'Copy it from the address bar.'));
+    else { location.hash = '#c=' + c.id; toast('🔗', 'Link is in the address bar.'); }
+    track('detail:share');
+  }
+  if (e.target.closest('#detBroken')) {
+    const q = store.get('broken', {}); q[c.id] = (q[c.id] || 0) + 1; store.set('broken', q);
+    toast('🛠️', 'Logged — it shows up in your admin queue.'); track('detail:broken');
+  }
+});
+
+
+// recent row
+let recent = store.get('recent', []);
+function pushRecent(id) {
+  recent = [id, ...recent.filter((x) => x !== id)].slice(0, 8);
+  store.set('recent', recent); paintRecent();
+}
+function paintRecent() {
+  const box = $('#recent'); if (!box) return;
+  const list = recent.map(byId).filter(Boolean);
+  box.hidden = list.length < 2;
+  $('#recentRow').innerHTML = list.map((c) =>
+    '<button class="rc" data-det="' + c.id + '"><span class="swatch" style="background:' + posterBg(c.id) + '">' + esc(ini(c.title)) + '</span><b>' + esc(c.title) + '</b></button>'
+  ).join('');
+}
+$('#recentRow').addEventListener('click', (e) => { const b = e.target.closest('[data-det]'); if (b) openDetail(b.dataset.det); });
+
+// theme
+function setTheme(t) {
+  document.documentElement.dataset.theme = t;
+  store.set('theme', t);
+  const btn = $('#themeBtn');
+  if (btn) { btn.textContent = t === 'light' ? '🌙' : '☀️'; btn.setAttribute('aria-label', 'Switch to ' + (t === 'light' ? 'dark' : 'light') + ' theme'); }
+  const meta = $('meta[name=theme-color]'); if (meta) meta.content = t === 'light' ? '#f6f7fb' : '#07080d';
+}
+if ($('#themeBtn')) $('#themeBtn').addEventListener('click', () => {
+  setTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light');
+  track('theme:toggle');
+});
+
+// offline banner + service-worker update prompt
+function paintNet() { const el = $('#offline'); if (el) el.classList.toggle('on', navigator.onLine === false); }
+addEventListener('online', paintNet); addEventListener('offline', paintNet);
+if ('serviceWorker' in navigator && navigator.serviceWorker.getRegistration) {
+  navigator.serviceWorker.getRegistration().then((r) => {
+    if (!r) return;
+    r.addEventListener('updatefound', () => {
+      const nw = r.installing; if (!nw) return;
+      nw.addEventListener('statechange', () => {
+        if (nw.state === 'installed' && navigator.serviceWorker.controller) $('#swUpdate').classList.add('on');
+      });
+    });
+  }).catch(() => {});
+}
+if ($('#swReload')) $('#swReload').addEventListener('click', () => location.reload());
+
+// keep keyboard focus inside open overlays
+const FOCUSABLE = 'a[href],button:not([disabled]),input,select,textarea,[tabindex]:not([tabindex="-1"])';
+function trap(e, root) {
+  if (e.key !== 'Tab' || !root) return;
+  const f = $$(FOCUSABLE, root).filter((el) => el.offsetParent !== null || el === document.activeElement);
+  if (!f.length) return;
+  const first = f[0], last = f[f.length - 1];
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+}
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Tab') return;
+  if ($('#modal').classList.contains('on')) trap(e, $('#modal .modal-card'));
+  else if ($('#cart').classList.contains('on')) trap(e, $('#cart'));
+  else if ($('#admin').classList.contains('on')) trap(e, $('#admin'));
+});
+
+// grid keyboard nav: j/k move, o or Enter opens
+document.addEventListener('keydown', (e) => {
+  if (/input|textarea|select/i.test((document.activeElement || {}).tagName || '')) return;
+  if ($('#modal').classList.contains('on') || $('#admin').classList.contains('on')) return;
+  const cards = $$('#grid .card'); if (!cards.length) return;
+  const cur = cards.indexOf(e.target.closest ? e.target.closest('.card') : null);
+  if (e.key === 'j' || e.key === 'k') {
+    e.preventDefault();
+    const next = clamp((cur < 0 ? (e.key === 'j' ? -1 : cards.length) : cur) + (e.key === 'j' ? 1 : -1), 0, cards.length - 1);
+    const target = cards[next].querySelector('[data-det], [data-cart], a[data-open]') || cards[next];
+    target.setAttribute('tabindex', '-1'); target.focus({ preventScroll: true });
+    cards[next].scrollIntoView({ block: 'nearest' });
+  } else if ((e.key === 'Enter' || e.key === 'o') && cur >= 0) {
+    const id = cards[cur].dataset.id; if (id) { e.preventDefault(); openDetail(id); }
+  }
+});
+
 /* ------------------------------------------------------------------ 11. FAQ */
 function paintFaq() {
   const fill = (s) => s.replaceAll('{{EMAIL}}', '<a href="mailto:' + S.email + '">' + S.email + '</a>')
@@ -498,6 +665,26 @@ const adm = {
       '</div>' +
 
       '<div class="two">' +
+        '<div class="panel"><h3>Most-opened entries</h3><p class="sub">Per-course clicks on this device — which listings actually pull people through.</p><div class="bars">' +
+          (() => {
+            const rows = S.courses.map((c) => [c.title, clicks['course:' + c.id] || 0]).filter((r) => r[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, 8);
+            const mx = Math.max(1, ...rows.map((r) => r[1]));
+            return rows.length ? rows.map(([ti, n]) => '<div class="bar"><span>' + esc(ti) + '</span><span class="num dim">' + n + '</span><span class="track"><i style="width:' + ((n / mx) * 100).toFixed(0) + '%"></i></span></div>').join('') : '<p class="sub" style="margin:0">Nothing opened yet.</p>';
+          })() +
+        '</div></div>' +
+
+        '<div class="panel"><h3>Broken-link queue</h3><p class="sub">Reported from the detail sheet. A dead link to a publisher is worse than no link — fix or drop these.</p>' +
+          (Object.keys(store.get('broken', {})).length
+            ? '<table class="req"><thead><tr><th>Listing</th><th class="r">Reports</th><th class="r"></th></tr></thead><tbody>' +
+              Object.entries(store.get('broken', {})).sort((a, b) => b[1] - a[1]).map(([id, n]) => {
+                const c = byId(id);
+                return '<tr><td>' + esc(c ? c.title : id) + '</td><td class="r num">' + n + '</td>' +
+                  '<td class="r"><a class="btn btn-sm" href="' + esc((c && c.url) || '#') + '" target="_blank" rel="noopener">Check</a>' +
+                  ' <button class="btn btn-sm" data-unbroken="' + id + '">Resolved</button></td></tr>';
+              }).join('') + '</tbody></table>'
+            : '<p class="sub" style="margin:0">No reports.</p>') +
+        '</div>' +
+
         '<div class="panel"><h3>Notifications</h3><p class="sub">Publishes to the banner on this browser. For a real site, move this to your backend or a Telegram channel.</p>' +
           '<div class="field"><label for="bcIn">Message</label><input id="bcIn" placeholder="New: 32 courses added this week" value="' + esc((store.get('broadcast', {}) || {}).msg || '') + '"></div>' +
           '<div class="field"><label for="bcTagIn">Badge</label><select id="bcTagIn">' +
@@ -510,7 +697,7 @@ const adm = {
           Object.entries(byCat).map(([k, v]) => '<div class="bar"><span>' + catIcon(k) + ' ' + esc(catName(k)) + '</span><span class="num dim">' + v + '</span><span class="track"><i style="width:' + ((v / Math.max(...Object.values(byCat))) * 100).toFixed(0) + '%"></i></span></div>').join('') +
         '</div>' +
         (S.courses.some((c) => c.note) ? '<div class="warn">⚠️ ' + S.courses.filter((c) => c.note).length + ' sample entries still carry a REPLACE ME note.</div>' : '') +
-        '<div class="row" style="margin-top:14px"><button class="btn" id="admExport">Export data (JSON)</button><button class="btn" id="admReset">Reset counters</button></div>' +
+        '<div class="row" style="margin-top:14px"><button class="btn" id="admExport">Export data (JSON)</button><button class="btn" data-export-catalogue>Export catalogue (CSV)</button><button class="btn" id="admReset">Reset counters</button></div>' +
         '</div>' +
       '</div>' +
 
@@ -534,9 +721,22 @@ const adm = {
     });
     $('#admReset').addEventListener('click', () => { store.set('stats', { visits: 0, days: {}, clicks: {}, actions: 0 }); this.render(); toast('♻️', 'Counters reset.'); });
     $('#admBody').addEventListener('click', (e) => {
-      const x = e.target.closest('[data-clear]'); if (!x) return;
-      const r = store.get('requests', {}); delete r[x.dataset.clear]; store.set('requests', r); this.render();
-    }, { once: false });
+      const x = e.target.closest('[data-clear]');
+      if (x) { const r = store.get('requests', {}); delete r[x.dataset.clear]; store.set('requests', r); this.render(); return; }
+      const u = e.target.closest('[data-unbroken]');
+      if (u) { const b = store.get('broken', {}); delete b[u.dataset.unbroken]; store.set('broken', b); this.render(); return; }
+      const cx = e.target.closest('[data-export-catalogue]');
+      if (cx) {
+        const cell = (v) => '"' + String(v ?? '').replaceAll('"', '""') + '"';
+        const cols = ['id', 'title', 'author', 'cat', 'price', 'rating', 'reviews', 'hours', 'level', 'url', 'tags', 'badge', 'note'];
+        const csv = [cols.join(',')].concat(S.courses.map((c) => cols.map((k) => cell(Array.isArray(c[k]) ? c[k].join('|') : c[k])).join(','))).join('\n');
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+        a.download = S.brand.toLowerCase().replace(/\W+/g, '-') + '-catalogue.csv'; a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+        toast('📄', 'Catalogue exported as CSV.');
+      }
+    });
   },
 };
 $('#admClose').addEventListener('click', () => adm.close());
@@ -545,6 +745,7 @@ $('#footAdmin').addEventListener('click', (e) => { e.preventDefault(); adm.open(
 function fromHash() {
   const h = location.hash.replace('#', '');
   if (h === 'admin') { location.hash = ''; return adm.open(); }
+  if (h.startsWith('c=')) { const id = h.slice(2); if (byId(id)) { openDetail(id); return; } }
   if (h === 'free') { state.free = true; $('#onlyFree').checked = true; state.page = 1; render(); scrollList(); location.hash = ''; return; }
   if (S.categories.some((c) => c.id === h)) {
     state.cat = h; state.free = false; state.page = 1;
@@ -555,6 +756,8 @@ addEventListener('hashchange', fromHash);
 
 /* --------------------------------------------------------- 16. boot + init */
 function boot() {
+  setTheme(store.get('theme', prefersLight() ? 'light' : 'dark'));
+  paintNet();
   paintBrand(); paintStats(); paintChips(); render(); paintFaq(); paintCart(); paintBroadcast();
   const bar = $('#bootBar');
   let p = 0;

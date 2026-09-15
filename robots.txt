@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://studyboard.example.com/sitemap.xml

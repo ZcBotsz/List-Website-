@@ -1,0 +1,984 @@
+{
+  "brand": "StudyBoard",
+  "updated": "2026-09-15T15:55:47.372Z",
+  "categories": [
+    {
+      "id": "tech",
+      "name": "Coding & Web Dev",
+      "icon": "💻"
+    },
+    {
+      "id": "ai",
+      "name": "AI & Data Science",
+      "icon": "🤖"
+    },
+    {
+      "id": "design",
+      "name": "Design & Media",
+      "icon": "🎨"
+    },
+    {
+      "id": "business",
+      "name": "Business & Finance",
+      "icon": "📈"
+    },
+    {
+      "id": "languages",
+      "name": "Languages",
+      "icon": "🗣️"
+    },
+    {
+      "id": "science",
+      "name": "Science & Math",
+      "icon": "🔬"
+    },
+    {
+      "id": "wellness",
+      "name": "Health & Mindset",
+      "icon": "🧠"
+    },
+    {
+      "id": "arts",
+      "name": "Arts & Culture",
+      "icon": "🏛️"
+    },
+    {
+      "id": "originals",
+      "name": "Our Originals",
+      "icon": "⭐"
+    }
+  ],
+  "courses": [
+    {
+      "id": "cs50x",
+      "title": "CS50x: Introduction to Computer Science",
+      "author": "Harvard University",
+      "cat": "tech",
+      "price": 0,
+      "rating": 4.9,
+      "reviews": 41200,
+      "hours": 100,
+      "level": "Beginner",
+      "url": "https://cs50.harvard.edu/x/",
+      "tags": [
+        "C",
+        "Algorithms",
+        "SQL",
+        "JS"
+      ],
+      "badge": "TOP",
+      "page": "/c/cs50x.html"
+    },
+    {
+      "id": "cs50p",
+      "title": "CS50P: Introduction to Programming with Python",
+      "author": "Harvard University",
+      "cat": "tech",
+      "price": 0,
+      "rating": 4.9,
+      "reviews": 12800,
+      "hours": 60,
+      "level": "Beginner",
+      "url": "https://cs50.harvard.edu/python/",
+      "tags": [
+        "Python",
+        "Testing",
+        "Regex"
+      ],
+      "badge": "TOP",
+      "page": "/c/cs50p.html"
+    },
+    {
+      "id": "cs50w",
+      "title": "CS50W: Web Programming with Python & Django",
+      "author": "Harvard University",
+      "cat": "tech",
+      "price": 0,
+      "rating": 4.8,
+      "reviews": 6100,
+      "hours": 80,
+      "level": "Intermediate",
+      "url": "https://cs50.harvard.edu/web/",
+      "tags": [
+        "Django",
+        "SQL",
+        "CI/CD"
+      ],
+      "page": "/c/cs50w.html"
+    },
+    {
+      "id": "fso",
+      "title": "Full Stack Open: React, Node, GraphQL",
+      "author": "University of Helsinki",
+      "cat": "tech",
+      "price": 0,
+      "rating": 4.9,
+      "reviews": 18400,
+      "hours": 300,
+      "level": "Intermediate",
+      "url": "https://fullstackopen.com/en/",
+      "tags": [
+        "React",
+        "Node",
+        "GraphQL",
+        "Docker"
+      ],
+      "badge": "EDITOR",
+      "page": "/c/fso.html"
+    },
+    {
+      "id": "fcc-rwd",
+      "title": "Responsive Web Design (300 h certification)",
+      "author": "freeCodeCamp",
+      "cat": "tech",
+      "price": 0,
+      "rating": 4.7,
+      "reviews": 25600,
+      "hours": 300,
+      "level": "Beginner",
+      "url": "https://www.freecodecamp.org/learn/2022/responsive-web-design/",
+      "tags": [
+        "HTML",
+        "CSS",
+        "a11y"
+      ],
+      "page": "/c/fcc-rwd.html"
+    },
+    {
+      "id": "fcc-js",
+      "title": "JavaScript Algorithms & Data Structures",
+      "author": "freeCodeCamp",
+      "cat": "tech",
+      "price": 0,
+      "rating": 4.7,
+      "reviews": 19800,
+      "hours": 300,
+      "level": "Intermediate",
+      "url": "https://www.freecodecamp.org/learn/javascript-algorithms-and-data-structures-v8/",
+      "tags": [
+        "JS",
+        "OOP",
+        "FP"
+      ],
+      "page": "/c/fcc-js.html"
+    },
+    {
+      "id": "odin",
+      "title": "The Odin Project: Full-Stack Path",
+      "author": "Community OSS",
+      "cat": "tech",
+      "price": 0,
+      "rating": 4.8,
+      "reviews": 9400,
+      "hours": 400,
+      "level": "Beginner",
+      "url": "https://www.theodinproject.com/",
+      "tags": [
+        "Git",
+        "Ruby",
+        "React"
+      ],
+      "badge": "EDITOR",
+      "page": "/c/odin.html"
+    },
+    {
+      "id": "rust",
+      "title": "The Rust Programming Language (free book)",
+      "author": "Rust Core Team",
+      "cat": "tech",
+      "price": 0,
+      "rating": 4.8,
+      "reviews": 5200,
+      "hours": 40,
+      "level": "Intermediate",
+      "url": "https://doc.rust-lang.org/book/",
+      "tags": [
+        "Rust",
+        "Memory",
+        "Ownership"
+      ],
+      "page": "/c/rust.html"
+    },
+    {
+      "id": "eloquent",
+      "title": "Eloquent JavaScript, 3rd Edition",
+      "author": "Marijn Haverbeke",
+      "cat": "tech",
+      "price": 0,
+      "rating": 4.6,
+      "reviews": 4100,
+      "hours": 35,
+      "level": "Beginner",
+      "url": "https://eloquentjavascript.net/",
+      "tags": [
+        "JS",
+        "DOM",
+        "Canvas"
+      ],
+      "page": "/c/eloquent.html"
+    },
+    {
+      "id": "mdn",
+      "title": "MDN Learn: Web Development Curriculum",
+      "author": "Mozilla",
+      "cat": "tech",
+      "price": 0,
+      "rating": 4.7,
+      "reviews": 7600,
+      "hours": 60,
+      "level": "Beginner",
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development",
+      "tags": [
+        "HTML",
+        "CSS",
+        "HTTP"
+      ],
+      "page": "/c/mdn.html"
+    },
+    {
+      "id": "mslearn",
+      "title": "Microsoft Learn: Azure & .NET Paths",
+      "author": "Microsoft",
+      "cat": "tech",
+      "price": 0,
+      "rating": 4.6,
+      "reviews": 8900,
+      "hours": 90,
+      "level": "Intermediate",
+      "url": "https://learn.microsoft.com/en-us/training/",
+      "tags": [
+        "C#",
+        "Azure",
+        "DevOps"
+      ],
+      "page": "/c/mslearn.html"
+    },
+    {
+      "id": "exercism",
+      "title": "Exercism: 70 Language Tracks + Free Mentoring",
+      "author": "Exercism",
+      "cat": "tech",
+      "price": 0,
+      "rating": 4.8,
+      "reviews": 6700,
+      "hours": 120,
+      "level": "All levels",
+      "url": "https://exercism.org/",
+      "tags": [
+        "Practice",
+        "Mentoring",
+        "CLI"
+      ],
+      "badge": "NEW",
+      "page": "/c/exercism.html"
+    },
+    {
+      "id": "gpy",
+      "title": "Google's Python Class",
+      "author": "Google",
+      "cat": "tech",
+      "price": 0,
+      "rating": 4.5,
+      "reviews": 5300,
+      "hours": 20,
+      "level": "Beginner",
+      "url": "https://developers.google.com/edu/python",
+      "tags": [
+        "Python",
+        "Scripts"
+      ],
+      "page": "/c/gpy.html"
+    },
+    {
+      "id": "opendsa",
+      "title": "OpenDSA: Visual Data Structures & Algorithms",
+      "author": "Virginia Tech",
+      "cat": "tech",
+      "price": 0,
+      "rating": 4.6,
+      "reviews": 3100,
+      "hours": 50,
+      "level": "Intermediate",
+      "url": "https://opendsa-server.cs.vt.edu/",
+      "tags": [
+        "DSA",
+        "Algorithms",
+        "Viz"
+      ],
+      "page": "/c/opendsa.html"
+    },
+    {
+      "id": "lfs101",
+      "title": "LFS101: Introduction to Linux",
+      "author": "The Linux Foundation",
+      "cat": "tech",
+      "price": 0,
+      "rating": 4.7,
+      "reviews": 11200,
+      "hours": 24,
+      "level": "Beginner",
+      "url": "https://training.linuxfoundation.org/free-linux-training/",
+      "tags": [
+        "Linux",
+        "Shell"
+      ],
+      "page": "/c/lfs101.html"
+    },
+    {
+      "id": "fastai",
+      "title": "Practical Deep Learning for Coders",
+      "author": "fast.ai",
+      "cat": "ai",
+      "price": 0,
+      "rating": 4.9,
+      "reviews": 14300,
+      "hours": 70,
+      "level": "Intermediate",
+      "url": "https://course.fast.ai/",
+      "tags": [
+        "PyTorch",
+        "Vision",
+        "Top-down"
+      ],
+      "badge": "TOP",
+      "page": "/c/fastai.html"
+    },
+    {
+      "id": "mlcc",
+      "title": "Machine Learning Crash Course",
+      "author": "Google",
+      "cat": "ai",
+      "price": 0,
+      "rating": 4.7,
+      "reviews": 16900,
+      "hours": 15,
+      "level": "Beginner",
+      "url": "https://developers.google.com/machine-learning/crash-course",
+      "tags": [
+        "ML basics",
+        "Pandas",
+        "TF"
+      ],
+      "page": "/c/mlcc.html"
+    },
+    {
+      "id": "hf-llm",
+      "title": "LLM / NLP Course: Transformers end-to-end",
+      "author": "Hugging Face",
+      "cat": "ai",
+      "price": 0,
+      "rating": 4.8,
+      "reviews": 9800,
+      "hours": 30,
+      "level": "Intermediate",
+      "url": "https://huggingface.co/learn/llm-course",
+      "tags": [
+        "Transformers",
+        "NLP",
+        "Finetune"
+      ],
+      "badge": "NEW",
+      "page": "/c/hf-llm.html"
+    },
+    {
+      "id": "mit6s191",
+      "title": "6.S191: Introduction to Deep Learning",
+      "author": "MIT CSAIL",
+      "cat": "ai",
+      "price": 0,
+      "rating": 4.8,
+      "reviews": 4200,
+      "hours": 24,
+      "level": "Intermediate",
+      "url": "https://introtodeeplearning.com/",
+      "tags": [
+        "Deep Learning",
+        "Keras"
+      ],
+      "page": "/c/mit6s191.html"
+    },
+    {
+      "id": "kaggle-learn",
+      "title": "Kaggle Learn Micro-Courses (Python → DL)",
+      "author": "Kaggle",
+      "cat": "ai",
+      "price": 0,
+      "rating": 4.6,
+      "reviews": 12100,
+      "hours": 40,
+      "level": "Beginner",
+      "url": "https://www.kaggle.com/learn",
+      "tags": [
+        "Pandas",
+        "ML",
+        "Notebooks"
+      ],
+      "page": "/c/kaggle-learn.html"
+    },
+    {
+      "id": "d2l",
+      "title": "Dive into Deep Learning (open textbook + code)",
+      "author": "Zhang, Lipton, Li, Smola",
+      "cat": "ai",
+      "price": 0,
+      "rating": 4.8,
+      "reviews": 3600,
+      "hours": 90,
+      "level": "Advanced",
+      "url": "https://d2l.ai/",
+      "tags": [
+        "Math",
+        "PyTorch",
+        "Research"
+      ],
+      "page": "/c/d2l.html"
+    },
+    {
+      "id": "seeing-theory",
+      "title": "Seeing Theory: Visual Probability & Statistics",
+      "author": "Brown University",
+      "cat": "ai",
+      "price": 0,
+      "rating": 4.7,
+      "reviews": 2400,
+      "hours": 10,
+      "level": "Beginner",
+      "url": "https://seeing-theory.brown.edu/",
+      "tags": [
+        "Statistics",
+        "Probability"
+      ],
+      "page": "/c/seeing-theory.html"
+    },
+    {
+      "id": "swayam",
+      "title": "SWAYAM / NPTEL: 10,000+ IIT & IIM Courses",
+      "author": "Govt. of India",
+      "cat": "ai",
+      "price": 0,
+      "rating": 4.5,
+      "reviews": 21000,
+      "hours": 120,
+      "level": "All levels",
+      "url": "https://swayam.gov.in/",
+      "tags": [
+        "Engineering",
+        "Credit",
+        "India"
+      ],
+      "page": "/c/swayam.html"
+    },
+    {
+      "id": "figma",
+      "title": "Learn Design: UI/UX Fundamentals Library",
+      "author": "Figma",
+      "cat": "design",
+      "price": 0,
+      "rating": 4.6,
+      "reviews": 5400,
+      "hours": 18,
+      "level": "Beginner",
+      "url": "https://www.figma.com/resources/learn-design/",
+      "tags": [
+        "UI",
+        "UX",
+        "Figma"
+      ],
+      "page": "/c/figma.html"
+    },
+    {
+      "id": "blender",
+      "title": "Blender: Official Tutorials & Manual",
+      "author": "Blender Foundation",
+      "cat": "design",
+      "price": 0,
+      "rating": 4.8,
+      "reviews": 8700,
+      "hours": 45,
+      "level": "Beginner",
+      "url": "https://www.blender.org/support/tutorials/",
+      "tags": [
+        "3D",
+        "Modelling",
+        "Cycles"
+      ],
+      "page": "/c/blender.html"
+    },
+    {
+      "id": "gimp",
+      "title": "GIMP Essentials: Photo Editing Without a Subscription",
+      "author": "GIMP Team",
+      "cat": "design",
+      "price": 0,
+      "rating": 4.4,
+      "reviews": 3200,
+      "hours": 14,
+      "level": "Beginner",
+      "url": "https://docs.gimp.org/2.10/en/",
+      "tags": [
+        "Photo",
+        "Layers"
+      ],
+      "page": "/c/gimp.html"
+    },
+    {
+      "id": "inkscape",
+      "title": "Inkscape: Vector Graphics & Logo Work",
+      "author": "Inkscape Project",
+      "cat": "design",
+      "price": 0,
+      "rating": 4.4,
+      "reviews": 2100,
+      "hours": 12,
+      "level": "Beginner",
+      "url": "https://wiki.inkscape.org/wiki/Tutorials",
+      "tags": [
+        "SVG",
+        "Vectors"
+      ],
+      "page": "/c/inkscape.html"
+    },
+    {
+      "id": "resolve",
+      "title": "DaVinci Resolve Official Training (free)",
+      "author": "Blackmagic Design",
+      "cat": "design",
+      "price": 0,
+      "rating": 4.8,
+      "reviews": 6600,
+      "hours": 30,
+      "level": "Intermediate",
+      "url": "https://www.blackmagicdesign.com/products/davinciresolve/training",
+      "tags": [
+        "Editing",
+        "Colour",
+        "Fairlight"
+      ],
+      "badge": "TOP",
+      "page": "/c/resolve.html"
+    },
+    {
+      "id": "audacity",
+      "title": "Audio Editing & Podcasting with Audacity",
+      "author": "Audacity Team",
+      "cat": "design",
+      "price": 0,
+      "rating": 4.3,
+      "reviews": 1500,
+      "hours": 8,
+      "level": "Beginner",
+      "url": "https://manual.audacityteam.org/",
+      "tags": [
+        "Audio",
+        "Podcast"
+      ],
+      "page": "/c/audacity.html"
+    },
+    {
+      "id": "canva",
+      "title": "Canva Design School: Graphics for Non-Designers",
+      "author": "Canva",
+      "cat": "design",
+      "price": 0,
+      "rating": 4.4,
+      "reviews": 7300,
+      "hours": 10,
+      "level": "Beginner",
+      "url": "https://www.canva.com/learn/",
+      "tags": [
+        "Social",
+        "Branding"
+      ],
+      "page": "/c/canva.html"
+    },
+    {
+      "id": "ka-finance",
+      "title": "Economics, Finance & Capital Markets",
+      "author": "Khan Academy",
+      "cat": "business",
+      "price": 0,
+      "rating": 4.7,
+      "reviews": 13400,
+      "hours": 40,
+      "level": "Beginner",
+      "url": "https://www.khanacademy.org/economics-finance-domain",
+      "tags": [
+        "Economics",
+        "Accounting"
+      ],
+      "page": "/c/ka-finance.html"
+    },
+    {
+      "id": "investor",
+      "title": "Introduction to Investing (unbiased, SEC)",
+      "author": "U.S. SEC",
+      "cat": "business",
+      "price": 0,
+      "rating": 4.5,
+      "reviews": 2900,
+      "hours": 8,
+      "level": "Beginner",
+      "url": "https://www.investor.gov/introduction-investing",
+      "tags": [
+        "Stocks",
+        "Risk",
+        "Scam-safe"
+      ],
+      "page": "/c/investor.html"
+    },
+    {
+      "id": "ocw-sloan",
+      "title": "MIT OCW: Management & Finance (Sloan)",
+      "author": "MIT OpenCourseWare",
+      "cat": "business",
+      "price": 0,
+      "rating": 4.7,
+      "reviews": 5100,
+      "hours": 90,
+      "level": "Advanced",
+      "url": "https://ocw.mit.edu/courses/sloan-school-of-management/",
+      "tags": [
+        "Strategy",
+        "Finance"
+      ],
+      "page": "/c/ocw-sloan.html"
+    },
+    {
+      "id": "smallbiz",
+      "title": "Startup Basics: GST, Invoicing & Compliance (India)",
+      "author": "StudyBoard Originals",
+      "cat": "business",
+      "price": 1499,
+      "rating": 4.8,
+      "reviews": 142,
+      "hours": 6,
+      "level": "Beginner",
+      "url": "",
+      "tags": [
+        "India",
+        "GST",
+        "Taxes"
+      ],
+      "badge": "NEW",
+      "note": "REPLACE ME — sample of your own paid product.",
+      "page": "/c/smallbiz.html"
+    },
+    {
+      "id": "nicosweg",
+      "title": "Nicos Weg: Learn German A1 → B1",
+      "author": "Deutsche Welle",
+      "cat": "languages",
+      "price": 0,
+      "rating": 4.7,
+      "reviews": 8800,
+      "hours": 100,
+      "level": "Beginner",
+      "url": "https://learngerman.dw.com/en/overview",
+      "tags": [
+        "German",
+        "Video",
+        "A1-B1"
+      ],
+      "page": "/c/nicosweg.html"
+    },
+    {
+      "id": "fsi",
+      "title": "FSI Public-Domain Language Courses (40+)",
+      "author": "U.S. Foreign Service Inst.",
+      "cat": "languages",
+      "price": 0,
+      "rating": 4.3,
+      "reviews": 1700,
+      "hours": 120,
+      "level": "All levels",
+      "url": "https://www.fsi-language-courses.org/",
+      "tags": [
+        "Audio",
+        "Public domain"
+      ],
+      "page": "/c/fsi.html"
+    },
+    {
+      "id": "librelingo",
+      "title": "LibreLingo: Open-Source Language Learning",
+      "author": "LibreLingo",
+      "cat": "languages",
+      "price": 0,
+      "rating": 4.2,
+      "reviews": 900,
+      "hours": 40,
+      "level": "Beginner",
+      "url": "https://librelingo.app/",
+      "tags": [
+        "Spanish",
+        "OSS"
+      ],
+      "page": "/c/librelingo.html"
+    },
+    {
+      "id": "tatoeba",
+      "title": "Tatoeba: 12M Example Sentences for Immersion",
+      "author": "Tatoeba Community",
+      "cat": "languages",
+      "price": 0,
+      "rating": 4.5,
+      "reviews": 1300,
+      "hours": 20,
+      "level": "All levels",
+      "url": "https://tatoeba.org/",
+      "tags": [
+        "Vocab",
+        "Sentences"
+      ],
+      "page": "/c/tatoeba.html"
+    },
+    {
+      "id": "ka-sci",
+      "title": "High-School & Early College Science",
+      "author": "Khan Academy",
+      "cat": "science",
+      "price": 0,
+      "rating": 4.7,
+      "reviews": 17800,
+      "hours": 80,
+      "level": "Beginner",
+      "url": "https://www.khanacademy.org/science",
+      "tags": [
+        "Physics",
+        "Chem",
+        "Bio"
+      ],
+      "page": "/c/ka-sci.html"
+    },
+    {
+      "id": "ocw",
+      "title": "MIT OpenCourseWare: 2,500 Full Syllabi",
+      "author": "MIT",
+      "cat": "science",
+      "price": 0,
+      "rating": 4.8,
+      "reviews": 22400,
+      "hours": 200,
+      "level": "All levels",
+      "url": "https://ocw.mit.edu/courses/",
+      "tags": [
+        "Engineering",
+        "Math",
+        "PSet"
+      ],
+      "page": "/c/ocw.html"
+    },
+    {
+      "id": "phet",
+      "title": "PhET Interactive Simulations",
+      "author": "University of Colorado",
+      "cat": "science",
+      "price": 0,
+      "rating": 4.8,
+      "reviews": 9100,
+      "hours": 10,
+      "level": "Beginner",
+      "url": "https://phet.colorado.edu/",
+      "tags": [
+        "Sims",
+        "Physics"
+      ],
+      "page": "/c/phet.html"
+    },
+    {
+      "id": "gutenberg-sci",
+      "title": "Primary Science Texts (public domain)",
+      "author": "Project Gutenberg",
+      "cat": "science",
+      "price": 0,
+      "rating": 4.4,
+      "reviews": 700,
+      "hours": 60,
+      "level": "Advanced",
+      "url": "https://www.gutenberg.org/ebooks/search/?query=history+of+science",
+      "tags": [
+        "Reading",
+        "History"
+      ],
+      "page": "/c/gutenberg-sci.html"
+    },
+    {
+      "id": "wellbeing",
+      "title": "The Science of Well-Being (Yale)",
+      "author": "Paul Bloom · Coursera",
+      "cat": "wellness",
+      "price": 0,
+      "rating": 4.9,
+      "reviews": 28900,
+      "hours": 20,
+      "level": "Beginner",
+      "url": "https://www.coursera.org/learn/the-science-of-well-being",
+      "tags": [
+        "Psychology",
+        "Habits"
+      ],
+      "badge": "TOP",
+      "page": "/c/wellbeing.html"
+    },
+    {
+      "id": "lhl",
+      "title": "Learning How to Learn",
+      "author": "Barbara Oakley · Coursera",
+      "cat": "wellness",
+      "price": 0,
+      "rating": 4.8,
+      "reviews": 34200,
+      "hours": 12,
+      "level": "Beginner",
+      "url": "https://www.coursera.org/learn/learning-how-to-learn",
+      "tags": [
+        "Study skills",
+        "Focus"
+      ],
+      "page": "/c/lhl.html"
+    },
+    {
+      "id": "hbb",
+      "title": "Human Behavioral Biology",
+      "author": "Robert Sapolsky · Yale",
+      "cat": "wellness",
+      "price": 0,
+      "rating": 4.9,
+      "reviews": 6800,
+      "hours": 36,
+      "level": "Intermediate",
+      "url": "https://oyc.yale.edu/psychology/psyc-150",
+      "tags": [
+        "Biology",
+        "Behaviour"
+      ],
+      "page": "/c/hbb.html"
+    },
+    {
+      "id": "nhlbi",
+      "title": "Physical Activity: Guidelines & Safety",
+      "author": "NIH / NHLBI",
+      "cat": "wellness",
+      "price": 0,
+      "rating": 4.3,
+      "reviews": 800,
+      "hours": 4,
+      "level": "Beginner",
+      "url": "https://www.nhlbi.nih.gov/health/physical-activity",
+      "tags": [
+        "Fitness",
+        "Health"
+      ],
+      "page": "/c/nhlbi.html"
+    },
+    {
+      "id": "smarthistory",
+      "title": "Smarthistory: Art History from A to Z",
+      "author": "Khan Academy",
+      "cat": "arts",
+      "price": 0,
+      "rating": 4.8,
+      "reviews": 3900,
+      "hours": 40,
+      "level": "Beginner",
+      "url": "https://smarthistory.org/",
+      "tags": [
+        "Art",
+        "Museums"
+      ],
+      "page": "/c/smarthistory.html"
+    },
+    {
+      "id": "yale-arch",
+      "title": "Roman Architecture (Diana Kleiner)",
+      "author": "Yale Open Course",
+      "cat": "arts",
+      "price": 0,
+      "rating": 4.9,
+      "reviews": 2600,
+      "hours": 24,
+      "level": "Beginner",
+      "url": "https://oyc.yale.edu/classics/clsc-088",
+      "tags": [
+        "History",
+        "Architecture"
+      ],
+      "page": "/c/yale-arch.html"
+    },
+    {
+      "id": "librivox",
+      "title": "LibriVox: 60k Public-Domain Audiobooks",
+      "author": "LibriVox",
+      "cat": "arts",
+      "price": 0,
+      "rating": 4.6,
+      "reviews": 5500,
+      "hours": 500,
+      "level": "All levels",
+      "url": "https://librivox.org/",
+      "tags": [
+        "Audiobooks",
+        "Classics"
+      ],
+      "page": "/c/librivox.html"
+    },
+    {
+      "id": "own-dsa",
+      "title": "DSA Interview Sprint — 6 Weeks Live",
+      "author": "StudyBoard Originals",
+      "cat": "originals",
+      "price": 4999,
+      "rating": 4.9,
+      "reviews": 213,
+      "hours": 48,
+      "level": "Intermediate",
+      "url": "",
+      "tags": [
+        "Live",
+        "Mock interviews",
+        "Notes"
+      ],
+      "badge": "NEW",
+      "note": "REPLACE ME — your own cohort.",
+      "page": "/c/own-dsa.html"
+    },
+    {
+      "id": "own-ai",
+      "title": "Build & Ship an AI Assistant (project track)",
+      "author": "StudyBoard Originals",
+      "cat": "originals",
+      "price": 3499,
+      "rating": 4.8,
+      "reviews": 96,
+      "hours": 30,
+      "level": "Intermediate",
+      "url": "",
+      "tags": [
+        "LLMs",
+        "RAG",
+        "Deploy"
+      ],
+      "badge": "NEW",
+      "note": "REPLACE ME — your own cohort.",
+      "page": "/c/own-ai.html"
+    },
+    {
+      "id": "own-jobs",
+      "title": "Resume + Portfolio Teardown Pack",
+      "author": "StudyBoard Originals",
+      "cat": "originals",
+      "price": 999,
+      "rating": 4.7,
+      "reviews": 58,
+      "hours": 5,
+      "level": "Beginner",
+      "url": "",
+      "tags": [
+        "Career",
+        "Templates"
+      ],
+      "note": "REPLACE ME — your own product.",
+      "page": "/c/own-jobs.html"
+    }
+  ]
+}

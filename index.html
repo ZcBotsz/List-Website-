@@ -6,6 +6,7 @@
 <title>StudyBoard — the open learning library</title>
 <meta name="description" content="Hand-picked free and original courses across coding, AI, design, finance, languages and science. No leaked content, no fake lifetime deals.">
 <meta name="theme-color" content="#07080d">
+<link rel="canonical" href="./">
 <meta name="color-scheme" content="dark">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
@@ -13,9 +14,17 @@
 <meta property="og:title" content="StudyBoard — the open learning library">
 <meta property="og:description" content="48 hand-picked free & original courses. No leaked content.">
 <meta property="og:type" content="website">
+<meta property="og:image" content="./og/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="./og/card.png">
 <link rel="stylesheet" href="assets/css/styles.css">
+<link rel="alternate" type="application/json" href="catalogue.json" title="Full catalogue feed">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"StudyBoard","description":"Hand-picked free and original courses.","url":"./"}</script>
 </head>
 <body>
+<a class="skip" href="#top">Skip to catalogue</a>
 
 <!-- boot splash -->
 <div id="boot" role="status" aria-live="polite">
@@ -63,6 +72,7 @@
 
     <nav class="top-act" aria-label="Primary">
       <button class="btn btn-tg hide-sm" id="reqBtn">Request a course</button>
+      <button class="btn btn-sm theme-btn" id="themeBtn" aria-label="Switch colour theme" title="Theme">☀️</button>
       <button class="btn cart-btn" id="cartBtn" aria-label="Open cart">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5h2l2.2 10.1a2 2 0 0 0 2 1.6h6.9a2 2 0 0 0 2-1.5L21 8H7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1.4" fill="currentColor"/><circle cx="18" cy="20" r="1.4" fill="currentColor"/></svg>
         <span id="cartCount">0</span><span class="dot" id="cartDot" hidden>0</span>
@@ -107,6 +117,11 @@
       </div>
     </div>
   </div>
+
+  <section class="wrap" id="recent" hidden style="padding-top:6px">
+    <h2 style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin:14px 0 0">Continue where you left off</h2>
+    <div class="recent" id="recentRow"></div>
+  </section>
 
   <section class="wrap">
     <div class="sec-head">
@@ -203,6 +218,9 @@
     <div id="admBody"></div>
   </div>
 </div>
+
+<div id="offline" role="status">Offline — showing the cached catalogue.</div>
+<div class="swupdate" id="swUpdate" role="status"><span>A new version is ready.</span><button class="btn btn-sm btn-gold" id="swReload">Reload</button></div>
 
 <div id="toasts" aria-live="polite" aria-atomic="false"></div>
 
