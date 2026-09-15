@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>StudyBoard — the open learning library</title>
+<meta name="description" content="Hand-picked free and original courses across coding, AI, design, finance, languages and science. No leaked content, no fake lifetime deals.">
+<meta name="theme-color" content="#07080d">
+<meta name="color-scheme" content="dark">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta property="og:title" content="StudyBoard — the open learning library">
+<meta property="og:description" content="48 hand-picked free & original courses. No leaked content.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+<!-- boot splash -->
+<div id="boot" role="status" aria-live="polite">
+  <div class="boot-card">
+    <div class="boot-mark" id="bootMark">SB</div>
+    <div class="boot-t" id="bootTitle">Waking the library…</div>
+    <div class="boot-s" id="bootSub">verifying 0 sources</div>
+    <div class="boot-bar"><i id="bootBar"></i></div>
+  </div>
+</div>
+
+<!-- admin-published broadcast -->
+<div class="broadcast" id="broadcast" hidden>
+  <div class="wrap broadcast-in">
+    <span class="tag" id="bcTag">Update</span>
+    <span id="bcMsg"></span>
+    <button class="x" id="bcClose" aria-label="Dismiss notification">&times;</button>
+  </div>
+</div>
+
+<!-- PWA install strip -->
+<div class="install" id="installBar">
+  <div class="wrap install-in">
+    <span aria-hidden="true">📲</span>
+    <span>Install <b id="installName">StudyBoard</b> for 1-tap access — works offline.</span>
+    <button class="btn btn-sm btn-gold" id="installBtn">Install</button>
+    <button class="btn btn-sm" id="installHow">How?</button>
+    <button class="x" id="installClose" aria-label="Dismiss install hint">&times;</button>
+  </div>
+</div>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="#top">
+      <span class="logo-mark" id="logoMark">SB</span>
+      <span><b id="brandName">StudyBoard</b><span id="brandTag">open learning library</span></span>
+    </a>
+
+    <div class="search">
+      <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <label class="sr" for="q">Search the library</label>
+      <input id="q" type="search" placeholder="Search 48 courses, topics, creators…" autocomplete="off" spellcheck="false">
+      <kbd>/</kbd>
+    </div>
+
+    <nav class="top-act" aria-label="Primary">
+      <button class="btn btn-tg hide-sm" id="reqBtn">Request a course</button>
+      <button class="btn cart-btn" id="cartBtn" aria-label="Open cart">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5h2l2.2 10.1a2 2 0 0 0 2 1.6h6.9a2 2 0 0 0 2-1.5L21 8H7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1.4" fill="currentColor"/><circle cx="18" cy="20" r="1.4" fill="currentColor"/></svg>
+        <span id="cartCount">0</span><span class="dot" id="cartDot" hidden>0</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="wrap hero">
+    <span class="eyebrow"><span aria-hidden="true">✦</span> <span id="heroEyebrow">Verified · legal · free-first</span></span>
+    <h1>Learn the thing.<br><em>From the people who made it.</em></h1>
+    <p class="sub" id="heroSub">Curated open courses from Harvard, MIT, Google, freeCodeCamp, Blender and friends — plus our own originals. Every link goes to the real publisher.</p>
+    <div class="hero-cta">
+      <button class="btn btn-gold" id="browseFree">Browse the free library</button>
+      <a class="btn" id="tgHero" href="#" target="_blank" rel="noopener">Join the Telegram</a>
+    </div>
+    <div class="stats" id="stats"></div>
+  </section>
+
+  <div class="toolbar">
+    <div class="wrap">
+      <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+      <div class="filters">
+        <span class="lbl">Sort</span>
+        <select class="sel" id="sort" aria-label="Sort results">
+          <option value="featured">Featured</option>
+          <option value="rating">Highest rated</option>
+          <option value="new">Newest</option>
+          <option value="hours-asc">Shortest first</option>
+          <option value="price-asc">Price: low → high</option>
+          <option value="popular">Most learners</option>
+        </select>
+        <span class="lbl">Hours ≤</span>
+        <input type="range" id="maxHours" min="10" max="400" step="10" value="400" aria-label="Maximum course length in hours">
+        <span class="sw"><input type="checkbox" id="onlyFree" checked> <label for="onlyFree">Free only</label></span>
+        <div class="seg" role="group" aria-label="View mode">
+          <button data-view="grid" aria-pressed="true" title="Grid view">▦</button>
+          <button data-view="list" aria-pressed="false" title="List view">☰</button>
+        </div>
+        <span class="count-pill"><b id="shown">0</b> of <span id="total">0</span> courses</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="wrap">
+    <div class="sec-head">
+      <h2 id="listTitle">All courses</h2>
+      <span class="line"></span>
+      <span class="dim" style="font-size:12px" id="listNote"></span>
+    </div>
+    <div class="grid" id="grid" aria-live="polite"></div>
+    <div class="more"><button class="btn" id="moreBtn" hidden>Load more</button></div>
+    <div class="empty" id="emptyState" hidden>
+      <h3>Nothing here yet</h3>
+      <p id="emptyMsg">No course matches that filter. Try clearing the search or widening the hours limit.</p>
+      <div class="row" style="max-width:420px;margin:0 auto">
+        <button class="btn" id="clearFilters">Clear filters</button>
+        <button class="btn btn-tg" id="askMissing">Ask for it on Telegram</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="faqSection">
+    <div class="sec-head"><h2>Questions worth asking</h2><span class="line"></span>
+      <button class="btn btn-sm" id="faqAll">Expand all</button>
+    </div>
+    <div class="faq" id="faq"></div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <h4>About</h4>
+        <p id="footAbout">StudyBoard is a curated index. We link to the publisher's own page for every free course, and we only sell what we made ourselves.</p>
+      </div>
+      <div>
+        <h4>Library</h4>
+        <ul id="footCats"></ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a id="footTg" href="#" target="_blank" rel="noopener">Telegram</a></li>
+          <li><a id="footWa" href="#" target="_blank" rel="noopener">WhatsApp</a></li>
+          <li><a id="footMail" href="#">Email</a></li>
+          <li><a href="#faqSection">Refunds &amp; licensing</a></li>
+          <li><a href="#" id="footAdmin">Admin insights</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© <span id="year">2026</span> <span id="footBrand">StudyBoard</span></span>
+      <span class="shield">No third-party cookies · no IP tracking · no hosted pirated content</span>
+      <span style="margin-left:auto">Copyright &amp; takedown: <a id="footLegal" href="#">legal@…</a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- cart -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="cart" role="dialog" aria-modal="true" aria-labelledby="cartTitle" aria-hidden="true">
+  <div class="drawer-head">
+    <h3 id="cartTitle">Your cart</h3>
+    <button class="x" data-close-cart aria-label="Close cart">&times;</button>
+  </div>
+  <div class="drawer-body" id="cartItems"></div>
+  <div class="drawer-foot">
+    <div class="total"><span class="dim" style="font-size:13px">Total</span><b id="cartTotal">₹0</b></div>
+    <button class="btn btn-gold btn-block" id="checkout" disabled>Checkout</button>
+    <button class="btn btn-block" id="clearCart" style="margin-top:8px">Clear cart</button>
+    <p class="hint">🔒 You are buying <b>our own</b> material only. Free library items never enter the cart — they link straight to the publisher.</p>
+  </div>
+</aside>
+
+<!-- generic modal -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-bg" data-close-modal></div>
+  <div class="modal-card">
+    <button class="x" data-close-modal aria-label="Close">&times;</button>
+    <h3 id="modalTitle">Title</h3>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<!-- admin -->
+<div id="admin" role="dialog" aria-modal="true" aria-label="Admin insights">
+  <div class="wrap" style="padding-top:0">
+    <div class="adm-head">
+      <span class="logo-mark" aria-hidden="true">SB</span>
+      <h2 id="admTitle">StudyBoard — insights</h2>
+      <span class="adm-live" id="admLive">local demo</span>
+      <button class="btn btn-sm" id="admRefresh" style="margin-left:auto">Refresh</button>
+      <button class="btn btn-sm btn-gold" id="admClose">Exit</button>
+    </div>
+    <div id="admBody"></div>
+  </div>
+</div>
+
+<div id="toasts" aria-live="polite" aria-atomic="false"></div>
+
+<noscript><p style="padding:24px;text-align:center">This catalogue needs JavaScript for search, filters and the cart. The FAQ and footer links still work.</p></noscript>
+<script src="assets/js/site-data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
