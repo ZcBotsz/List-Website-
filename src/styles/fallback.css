@@ -1,0 +1,43 @@
+/* Fallback look (no WebGL, reduced motion, low-end phones): the original CSS orb. */
+.art { display: none; }
+.no-3d .art { height: 420px; position: relative; display: flex; align-items: center; justify-content: center; isolation: isolate; }
+.no-3d .scene-dark { background: var(--ink); }
+.no-3d .scene-hero { min-height: auto; padding: 40px 0 20px; }
+.no-3d .scene-explore { min-height: auto; padding: 40px 0 90px; }
+.no-3d .scene-begin { min-height: 70vh; }
+.no-3d .scene-safe { min-height: auto; }
+.no-3d .scene-safe .shell { padding-top: 70px; }
+
+.halo { position: absolute; width: 360px; height: 360px; border: 1px solid #f9ead5; border-radius: 50%; background: radial-gradient(circle, #fff2dd 0%, #fffaf1 58%, transparent 72%); }
+.halo::after { content: ''; position: absolute; inset: 28px; border: 1px solid #f8e5c8; border-radius: 50%; }
+.orb { width: 235px; height: 235px; border-radius: 50%; position: relative; z-index: 2; background: radial-gradient(circle at 32% 25%, #ffe0a1 0%, #ffb83c 28%, #f59500 62%, #bc6100 100%); box-shadow: inset -18px -24px 38px #9d49004a, inset 12px 12px 30px #ffffff85, 0 30px 40px #c8790026; display: grid; place-items: center; }
+.orb svg { width: 96px; filter: drop-shadow(0 8px 5px #ad650048); transform: rotate(-9deg); }
+.ring { position: absolute; z-index: 3; width: 345px; height: 100px; border: 18px solid #ffc76c; border-left-color: #f9ae34; border-right-color: #ffca78; border-bottom-color: #f8ae40; border-radius: 50%; transform: rotate(-23deg); box-shadow: 0 7px 12px #c879002b, inset 0 4px 7px #fff4d792; pointer-events: none; }
+.ring-back { z-index: 1; border-color: #ffd48c; transform: rotate(-23deg) translateY(-3px); }
+.star { position: absolute; color: #ecb76b; font-size: 23px; z-index: 5; }
+.s1 { top: 48px; right: 18%; }
+.s2 { bottom: 64px; left: 14%; font-size: 15px; }
+.art .float-label { z-index: 5; }
+.fl1 { top: 94px; right: 0; }
+.fl2 { bottom: 55px; left: 1%; }
+
+@keyframes arrive { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .no-3d .hero-copy, .no-3d .art { animation: arrive .5s ease-out both; }
+  .no-3d .art { animation-delay: .06s; }
+}
+
+@media (max-width: 800px) {
+  .no-3d .art { height: 330px; }
+  .halo { width: 285px; height: 285px; }
+  .orb { width: 190px; height: 190px; }
+  .orb svg { width: 75px; }
+  .ring { width: 280px; height: 84px; border-width: 15px; }
+  .fl1 { right: 1%; top: 60px; }
+  .fl2 { left: 1%; bottom: 40px; }
+  .no-3d .scene-begin { align-items: center; padding: 80px 0; }
+}
+@media (max-width: 420px) {
+  .no-3d .art { height: 300px; }
+  .art .float-label { font-size: 10px; padding: 8px; }
+}
