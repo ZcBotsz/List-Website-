@@ -18,18 +18,15 @@ npm run build     # production build into dist/
 npm run preview   # serve the built dist/ locally
 ```
 
-## Deploy (Cloudflare Pages, Netlify or Vercel)
+## Deploy on Vercel
 
-Connect this repository and use:
+`vercel.json` already sets the build (`npm run build` → `dist`) and cache headers.
 
-| Setting          | Value           |
-| ---------------- | --------------- |
-| Build command    | `npm run build` |
-| Output directory | `dist`          |
-| Node version     | 20 or newer     |
-
-Then add `zerocourse.shop` as a custom domain in the host's dashboard and update DNS as it tells you.
-`public/_headers` sets long caching for hashed assets. Cloudflare Pages and Netlify read it automatically.
+1. Sign in at vercel.com with GitHub, choose **Add New → Project**, and import this repository.
+2. Leave the detected settings (preset **Vite**) and click **Deploy**. Test the `*.vercel.app` link.
+3. Go to **Settings → Domains**, add `zerocourse.shop`, and accept `www.zerocourse.shop` as a redirect.
+4. At your registrar (Namecheap: **Advanced DNS**; GoDaddy: **DNS**), remove the old `@` and `www` records, including any AAAA or forwarding records. Add the records Vercel shows: usually `A @ 76.76.21.21` plus a `CNAME www` to the target in the domain card.
+5. Wait for **Valid Configuration**. HTTPS is issued automatically. Every push to `main` redeploys.
 
 ## How the 3D decides to run
 
